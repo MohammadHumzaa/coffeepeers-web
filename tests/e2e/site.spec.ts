@@ -68,12 +68,13 @@ test.describe("page structure", () => {
     }
   });
 
-  test("legal pages link the contact email, terms are marked draft, no credits page", async ({ page }) => {
+  test("legal pages link the contact email, no draft notice, no credits page", async ({ page }) => {
     await page.goto("/privacy");
-    await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);
+    await expect(page.locator("main a[href^='mailto:']")).toHaveCount(4);
+    await expect(page.getByText(/^Draft:/)).toHaveCount(0);
     await page.goto("/terms");
-    await expect(page.getByText(/^Draft:/)).toBeVisible();
-    await expect(page.locator("main a[href^='mailto:']")).toHaveCount(1);
+    await expect(page.getByText(/^Draft:/)).toHaveCount(0);
+    await expect(page.locator("main a[href^='mailto:']")).toHaveCount(3);
     await expect(page.getByRole("link", { name: "Photo credits" })).toHaveCount(0);
     expect((await page.goto("/credits"))?.status()).toBe(404);
   });

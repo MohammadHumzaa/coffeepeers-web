@@ -28,8 +28,8 @@ npm run dev                  # http://localhost:3000
 ## Editing content
 
 - **All copy** is in [`src/content/site.ts`](src/content/site.ts): nav, hero, sections, FAQ, the waitlist dialog, legal pages, 404 and photo alt text. House rules: short headings, one short line, no em or en dashes (an e2e test checks), no testimonials or user counts.
-- **Membership numbers** (price, 3 posts a week, 50 confirmed joins a month, up to 5 guests so tables of 6) are in [`src/config/membership.ts`](src/config/membership.ts). The copy reads from it, so change a number there and every mention updates.
-- **Legal pages** (`/privacy`, `/terms`) are short plain-language wording in `legal` in `site.ts`; Terms is marked as a draft on the page. Have both reviewed before launch.
+- **Membership numbers** (Free $0, Plus $3.99, Pro $7.99 a month; 2, 5 and 20 posts a month; 0, 3 and 15 joins a month; up to 5 guests so tables of 6) are in [`src/config/membership.ts`](src/config/membership.ts). The copy reads from it, so change a number there and every mention updates.
+- **Legal pages** (`/privacy`, `/terms`) are the app's own Privacy Policy and Terms and Conditions, ported verbatim from `src/data/legal.ts` in the Android app, in `legal` in `site.ts`. Have both reviewed before launch.
 - **Contact email** (`coffeepeers@gmail.com`) is `CONTACT_EMAIL` in [`src/config/contact.ts`](src/config/contact.ts), used on both legal pages, mailto links included.
 - **Brand tokens** (colours, type scale, radii) are CSS variables and Tailwind theme values at the top of [`src/app/globals.css`](src/app/globals.css). They mirror `docs/DESIGN_TOKENS.md` in the Android app.
 

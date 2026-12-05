@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 export default function TermsPage() {
   const { terms } = legal;
   return (
-    <LegalPage title={terms.title} lead={terms.lead} draft={terms.draft} meta={legal.updated} back={legal.back}>
+    <LegalPage title={terms.title} lead={terms.lead} meta={legal.updated} back={legal.back}>
       {terms.sections.map((s) => (
         <LegalSection key={s.heading} heading={s.heading} body={s.body} />
       ))}

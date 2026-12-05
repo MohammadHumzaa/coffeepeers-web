@@ -7,14 +7,12 @@ type Props = {
   title: string;
   lead: string;
   meta?: string;
-  /** Shown as a notice under the title while the wording isn't final. */
-  draft?: string;
   back: string;
   children: ReactNode;
 };
 
 /** Shared shell for /privacy and /terms. */
-export function LegalPage({ title, lead, meta, draft, back, children }: Props) {
+export function LegalPage({ title, lead, meta, back, children }: Props) {
   return (
     <div className="container-page max-w-3xl py-14 sm:py-20">
       <Link
@@ -26,11 +24,6 @@ export function LegalPage({ title, lead, meta, draft, back, children }: Props) {
       </Link>
       <h1 className="mt-6 text-h2 font-bold">{title}</h1>
       <p className="mt-3 text-lead text-muted">{lead}</p>
-      {draft && (
-        <p className="mt-4 rounded-xl border border-outline bg-surface px-4 py-3 text-sm font-semibold text-orange-ink">
-          {draft}
-        </p>
-      )}
       {meta && <p className="mt-2 text-sm text-muted">{meta}</p>}
       <div className="mt-10 space-y-8">{children}</div>
     </div>
@@ -52,11 +45,17 @@ function withEmailLink(body: string): ReactNode {
   );
 }
 
-export function LegalSection({ heading, body }: { heading: string; body: string }) {
+/** A section body is one paragraph or a list of paragraphs, each its own <p>. */
+export function LegalSection({ heading, body }: { heading: string; body: string | readonly string[] }) {
+  const paragraphs: readonly string[] = typeof body === "string" ? [body] : body;
   return (
     <section>
       <h2 className="text-h3 font-semibold">{heading}</h2>
-      <p className="mt-2 text-muted">{withEmailLink(body)}</p>
+      {paragraphs.map((paragraph, i) => (
+        <p key={i} className="mt-2 text-muted">
+          {withEmailLink(paragraph)}
+        </p>
+      ))}
     </section>
   );
 }
