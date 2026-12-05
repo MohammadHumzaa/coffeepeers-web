@@ -1,0 +1,81 @@
+{
+  "photos": {
+    "cafe-pair-laptop": {
+      "width": 6016,
+      "height": 4016,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwAgCdASoQAAsAA4BaJaACw7YvNzp/6+S8exCgAP7yY+EM0cmG8+hdRoZ2KSfLbl18F6R7IhhQziz7D5dz/ugl+nY/2a4cq3SPPnwAbWTjPZjaV4Ir/KVyRTvHneXbfoHj5DosyymepWMhf9lgapLH7XRTpdXEIsmgAA=="
+    },
+    "colleagues-laptop": {
+      "width": 3923,
+      "height": 2615,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAsAA4BaJaACdAYv/gH2med8FB+AAP6tXTcWAfsC4M7U79OZK58XghHXF0+yOFTdtEgvDCu3R/rEpLCIGiNdKugQM1PZbYssWpsX1wjvy4I1UWC+N0Hc+GV6OwNxDE4Inb+CAAA="
+    },
+    "group-cafe-table": {
+      "width": 3997,
+      "height": 2665,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwAgCdASoQAAsAA4BaJQBOj+AQTBZSayD4yJDQAPllnkfP/E5Kx76xkYFtOQgSfy5t44+0zCEVRkJsulQA2u67W2m2DBglKA7GB9jCDGFeFb+A9ZFKek8X/1KfKDsqGJNYhvMGBvifpHtmy0Q7KzY1BBAgQAAA"
+    },
+    "hijab-group-discussion": {
+      "width": 6016,
+      "height": 4016,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAsAA4BaJagCsADcUIGpwGkAAP6bHuYdYtlayVwMzqkaxqTnXcvIAcuIWBNV5AqpZzNng+Nak8KrcK72OGArUqkffosFR8/4wpDxYSpHvh/XaBrZKPNUomVUS0aFZHt0UYAA"
+    },
+    "notebook-coffee": {
+      "width": 4000,
+      "height": 6000,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOmUAS4wdP/1EgmtoSolphlAAD3x3nKNup2EEr7JG2yPlCiVox18JzChVYpY8coFR0L9aeGC14SffJXPlif09fStHd5R3VdkqWRtSs1fxIgZd6nN3UGLBbVkt6jdITj2VaSBbv/iOg55gN6n8aOa6kPrIynQLjZDseJo0S4LBEHoh+AAA=="
+    },
+    "outdoor-cafe-three": {
+      "width": 5472,
+      "height": 3648,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAgCdASoQAAsAA4BaJYwCdAYu52lMXQP9wrKAAP6JPy6IRUSgWcsNh+zccF9y/5PR6remABOtGPwU1YDO8hAAyB+jBBfAJdYUESPOfVIa2wi9mQX+Bztd+CrDLAtYCNzNUTZkAAA="
+    },
+    "two-women-cafe": {
+      "width": 5000,
+      "height": 3333,
+      "widths": [
+        640,
+        1200,
+        1920,
+        2400
+      ],
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJaACdAED/5ApWBooAP61E8CNqk3QZTx1HIHtd1EPPcLZLkjrcJnOSa0xvPnll3/VPu7ieEBw2wQ3kAznRJKQJSQCDNP6ISH8lOLhlLawAA=="
+    }
+  }
+}

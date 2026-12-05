@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Mirrors docs/DESIGN_TOKENS.md in the Android app.
+ * Contrast (WCAG 2.x): navy on cream 13.74, muted on cream 5.53, navy on orange 4.98,
+ * orangeInk on cream 5.07, white on logoNavy 16.60, orange on logoNavy 5.59,
+ * onDarkMuted on logoNavy 10.68.
+ */
+:root {
+  --cp-cream: #faf6ee;
+  --cp-surface: #ffffff;
+  --cp-navy: #1e2839;
+  --cp-logo-navy: #131f2f;
+  --cp-orange: #d48320;
+  --cp-orange-ink: #9a5a0c;
+  --cp-orange-tint: #fbe9cf;
+  --cp-muted: #5b6475;
+  --cp-on-dark-muted: #c8d0db;
+  --cp-outline: #e8e0d2;
+  --cp-outline-strong: #8c8478;
+  --cp-error: #c9352b;
+  --cp-error-ink: #a42a21;
+  --cp-error-container: #fbe7e5;
+  --cp-success-ink: #1e6b41;
+  --cp-success-container: #e3f2e8;
+  --cp-neutral-container: #eeeae3;
+
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --header-h: 72px;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-cream: var(--cp-cream);
+  --color-surface: var(--cp-surface);
+  --color-navy: var(--cp-navy);
+  --color-logo-navy: var(--cp-logo-navy);
+  --color-orange: var(--cp-orange);
+  --color-orange-ink: var(--cp-orange-ink);
+  --color-orange-tint: var(--cp-orange-tint);
+  --color-muted: var(--cp-muted);
+  --color-on-dark-muted: var(--cp-on-dark-muted);
+  --color-outline: var(--cp-outline);
+  --color-outline-strong: var(--cp-outline-strong);
+  --color-error: var(--cp-error);
+  --color-error-ink: var(--cp-error-ink);
+  --color-error-container: var(--cp-error-container);
+  --color-success-ink: var(--cp-success-ink);
+  --color-success-container: var(--cp-success-container);
+  --color-neutral-container: var(--cp-neutral-container);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale */
+  --text-display: clamp(2.125rem, 0.9rem + 3.8vw, 4.25rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-h3--line-height: 1.35;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+
+  --radius-button: 14px;
+  --radius-card: 20px;
+  --radius-tile: 24px;
+
+  --ease-decelerate: var(--ease-decelerate);
+  --ease-standard: var(--ease-standard);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--cp-cream);
+    color: var(--cp-navy);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cp-orange-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* On dark surfaces the focus ring switches to orange (5.59:1 on logoNavy). */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--cp-orange);
+  }
+
+  ::selection {
+    background: var(--cp-orange-tint);
+    color: var(--cp-navy);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+
+  .section {
+    padding-block: clamp(64px, 5rem + 3vw, 128px);
+  }
+
+  .eyebrow {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Buttons (height 48+, radius 14, label 600) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding-inline: 22px;
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    /* Press feedback only; colour changes on hover are instant. */
+    transition: transform 150ms var(--ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-lg {
+    min-height: 56px;
+    padding-inline: 28px;
+    font-size: 1.0625rem;
+  }
+
+  /* Primary: orange fill + navy label (4.98:1). Never white on orange. */
+  .btn-primary {
+    background: var(--cp-orange);
+    color: var(--cp-navy);
+    box-shadow: 0 1px 0 rgb(19 31 47 / 0.08), 0 8px 20px -10px rgb(212 131 32 / 0.7);
+  }
+
+  .btn-primary:hover {
+    background: #de8f2c;
+    box-shadow: 0 1px 0 rgb(19 31 47 / 0.08), 0 12px 26px -10px rgb(212 131 32 / 0.85);
+  }
+
+  .btn-primary:focus-visible {
+    outline-color: var(--cp-navy);
+  }
+
+  .on-dark .btn-primary:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .btn-secondary {
+    background: var(--cp-surface);
+    color: var(--cp-navy);
+    border: 1px solid var(--cp-outline-strong);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--cp-navy);
+  }
+
+  /* Secondary on dark surfaces: outlined white. */
+  .btn-ghost-dark {
+    color: #ffffff;
+    border: 1px solid rgb(200 208 219 / 0.55);
+  }
+
+  .btn-ghost-dark:hover {
+    border-color: #ffffff;
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .card {
+    background: var(--cp-surface);
+    border: 1px solid var(--cp-outline);
+    border-radius: var(--radius-card);
+  }
+
+  .icon-chip {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--cp-orange-tint);
+    color: var(--cp-orange-ink);
+  }
+
+  /* Photos: branded with CSS, never baked into the file. */
+  .photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--cp-neutral-container);
+    isolation: isolate;
+  }
+
+  .photo-frame > picture,
+  .photo-frame > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-frame img {
+    object-fit: cover;
+  }
+
+  .photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(19 31 47 / 0) 45%, rgb(19 31 47 / 0.42) 100%);
+    box-shadow: inset 0 0 0 1px rgb(19 31 47 / 0.06);
+    border-radius: inherit;
+  }
+
+  .photo-frame--hero::after {
+    background:
+      linear-gradient(200deg, rgb(19 31 47 / 0) 35%, rgb(19 31 47 / 0.55) 100%),
+      linear-gradient(0deg, rgb(19 31 47 / 0.15), rgb(19 31 47 / 0.15));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+}
+
+/*
+ * Scroll reveal (see reveal-observer.tsx). Server HTML is always visible; JS adds
+ * `reveal-pending` only to elements still below the viewport, so nothing that was
+ * painted on screen is ever hidden.
+ */
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+}
+
+[data-reveal].reveal-in {
+  transition:
+    opacity 600ms var(--ease-decelerate),
+    transform 700ms var(--ease-decelerate);
+  transition-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Waitlist dialog: bottom sheet on phones, centred card from 640px. */
+@keyframes cp-fade-in {
+  from { opacity: 0; }
+}
+@keyframes cp-fade-out {
+  to { opacity: 0; }
+}
+@keyframes cp-sheet-in {
+  from { transform: translateY(100%); }
+}
+@keyframes cp-sheet-out {
+  to { transform: translateY(100%); }
+}
+@keyframes cp-pop-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+}
+@keyframes cp-pop-out {
+  to { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+}
+
+.waitlist-overlay[data-state="open"] { animation: cp-fade-in 250ms var(--ease-standard); }
+.waitlist-overlay[data-state="closed"] { animation: cp-fade-out 150ms var(--ease-standard); }
+.waitlist-content[data-state="open"] { animation: cp-sheet-in 350ms var(--ease-decelerate); }
+.waitlist-content[data-state="closed"] { animation: cp-sheet-out 200ms cubic-bezier(0.3, 0, 1, 1); }
+
+@media (min-width: 640px) {
+  .waitlist-content[data-state="open"] { animation: cp-pop-in 300ms var(--ease-decelerate); }
+  .waitlist-content[data-state="closed"] { animation: cp-pop-out 150ms cubic-bezier(0.3, 0, 1, 1); }
+}
+
+/* Mobile menu sheet (native <dialog>) */
+.mobile-menu[open] { animation: cp-fade-in 200ms var(--ease-standard); }
+.mobile-menu::backdrop { background: rgb(19 31 47 / 0.6); }
+
+/*
+ * Sticky header. The element is always --header-h tall, so nothing below it moves.
+ * "Compact" only scales the navy bar from the top, nudges the row up and fades in a
+ * shadow: transform and opacity, nothing that triggers layout. Solid background,
+ * no backdrop-filter (repainting a blur over the hero photo flickers in Chrome).
+ */
+.site-header {
+  height: var(--header-h);
+  pointer-events: none;
+}
+.site-header__bar,
+.site-header__shadow {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transition: transform 200ms var(--ease-standard), opacity 200ms var(--ease-standard);
+}
+.site-header__bar {
+  background: var(--cp-logo-navy);
+}
+.site-header__shadow {
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.6);
+  opacity: 0;
+}
+.site-header__row {
+  position: relative;
+  height: 100%;
+  transition: transform 200ms var(--ease-standard);
+}
+.site-header__row a,
+.site-header__row button,
+.site-header__row dialog {
+  pointer-events: auto;
+}
+.site-header .header-logo {
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-standard);
+}
+/* 72px -> 64px visually */
+.site-header[data-compact] .site-header__bar,
+.site-header[data-compact] .site-header__shadow {
+  transform: scaleY(0.8889);
+}
+.site-header[data-compact] .site-header__shadow {
+  opacity: 1;
+}
+.site-header[data-compact] .site-header__row {
+  transform: translateY(-4px);
+}
+.site-header[data-compact] .header-logo {
+  transform: scale(0.89);
+}
+
+/* FAQ answer reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item[open] > p { animation: cp-fade-in 250ms var(--ease-standard); }
+}
+
+/* City field (datalist): hide Chrome's black ▼, which clashes with the Country chevron.
+   Suggestions still open as you type or tap. */
+input[list]::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
