@@ -219,6 +219,7 @@ export const footer = {
   legal: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },
+    { label: "Child safety", href: "/child-safety" },
   ],
 } as const;
 
@@ -466,6 +467,33 @@ export const legal = {
       {
         heading: "16. Contact us",
         body: ["If you have a question about these terms, email us at coffeepeers@gmail.com."],
+      },
+    ],
+  },
+  childSafety: {
+    title: "Child Safety Standards",
+    lead: "CoffeePeers is for adults aged 18 and over. We have zero tolerance for child sexual abuse and exploitation in the app.",
+    updated: "Last updated: 7 December 2026",
+    sections: [
+      {
+        heading: "1. Adults only",
+        body: ["You must be 18 or older to create an account or use CoffeePeers. We do not knowingly allow anyone under 18 to use the app.", "If we learn that an account belongs to someone under 18, we will close that account."],
+      },
+      {
+        heading: "2. Zero tolerance",
+        body: ["Child sexual abuse and exploitation is strictly prohibited on CoffeePeers. This includes child sexual abuse material, grooming, sexual solicitation of a child, and any sexual content involving a person under 18.", "You must not post, send, request, store or share this content in a profile, a meetup or a group chat. You must not use CoffeePeers to contact a child for a sexual purpose."],
+      },
+      {
+        heading: "3. Reporting",
+        body: ["You can report a member, a meetup or a message in the app. You can also report a child safety concern by email at coffeepeers@gmail.com.", "Do not download, copy or forward suspected child sexual abuse material. Report it to us and, where needed, to your local law enforcement agency."],
+      },
+      {
+        heading: "4. Our response",
+        body: ["We review child safety reports as a priority. We remove content that breaks these standards and we suspend or close the accounts involved.", "Where the law requires it, we report child sexual abuse material and related account information to the relevant authorities, including the National Center for Missing and Exploited Children."],
+      },
+      {
+        heading: "5. Contact",
+        body: ["Our designated child safety contact is coffeepeers@gmail.com. Use this address for questions about these standards or about our child safety practices."],
       },
     ],
   },

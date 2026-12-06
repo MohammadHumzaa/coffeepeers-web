@@ -21,7 +21,7 @@ describe("site URL", () => {
 
   it("puts only coffeepeers.com URLs in the sitemap", () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toEqual([`${ORIGIN}/`, `${ORIGIN}/privacy`, `${ORIGIN}/terms`]);
+    expect(urls).toEqual([`${ORIGIN}/`, `${ORIGIN}/privacy`, `${ORIGIN}/terms`, `${ORIGIN}/child-safety`]);
   });
 
   it("points robots.txt at the sitemap on coffeepeers.com, with no Host line", () => {
