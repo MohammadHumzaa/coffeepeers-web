@@ -220,6 +220,7 @@ export const footer = {
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },
     { label: "Child safety", href: "/child-safety" },
+    { label: "Delete account", href: "/delete-account" },
   ],
 } as const;
 
@@ -317,7 +318,7 @@ export const notFound = {
  * A section body is a list of paragraphs, rendered one <p> each.
  */
 export const legal = {
-  updated: "Last updated: 27 November 2026",
+  updated: "Last updated: 12 December 2026",
   privacy: {
     title: "Privacy Policy",
     lead: "This policy explains what CoffeePeers collects, why we collect it, and what you can do about it. CoffeePeers is a networking app for founders in Karachi, Islamabad and Lahore. Members meet in person at small coffee shop meetups. Please read this policy before you use the app.",
@@ -364,7 +365,7 @@ export const legal = {
       },
       {
         heading: "11. Membership and payments",
-        body: ["Membership costs $3.99 or $7.99 per month, depending on the plan you choose. Payment is not live yet, so nothing is charged now.", "When payment goes live, RevenueCat will handle your subscription. The payment will be taken through Google Play or the Apple App Store. We do not see or store your card number.", "If you cancel your membership, you keep it until the end of the month you paid for. Refunds follow the rules of the store you paid through."],
+        body: ["Membership costs $3.99 or $7.99 per month, depending on the plan you choose. A free plan is also available.", "RevenueCat handles your subscription. The payment is taken through Google Play or the Apple App Store. We do not see or store your card number.", "If you cancel your membership, you keep it until the end of the month you paid for. Refunds follow the rules of the store you paid through."],
       },
       {
         heading: "12. How we store your information",
@@ -372,11 +373,11 @@ export const legal = {
       },
       {
         heading: "13. Who can see what",
-        body: ["Other members can see your public profile, your meetups and your messages in group chats you have joined. Other members cannot see your email address, your date of birth or your password.", "Hosts can see the answers of people who ask to join their meetup. Group members can see each other in the group chat.", "We do not sell your personal information to anyone. We do not share it with advertisers. We share it only with the services that run the app, such as Firebase and Cloudinary for storage and RevenueCat for payments when it goes live."],
+        body: ["Other members can see your public profile, your meetups and your messages in group chats you have joined. Other members cannot see your email address, your date of birth or your password.", "Hosts can see the answers of people who ask to join their meetup. Group members can see each other in the group chat.", "We do not sell your personal information to anyone. We do not share it with advertisers. We share it only with the services that run the app, such as Firebase and Cloudinary for storage and RevenueCat for payments."],
       },
       {
         heading: "14. How long we keep your information",
-        body: ["We keep your information while your account is active.", "Account deletion in the app is not switched on yet. If you want your account and your information deleted now, email us at coffeepeers@gmail.com and we will delete them.", "When deletion is switched on in the app, deleting your account will delete your profile, your photo and your personal details. Your old chat messages will stay in group chats but will show as sent by a deleted user."],
+        body: ["We keep your information while your account is active.", "You can delete your account at any time in the app. Open Settings and tap Delete account. You can also ask us by email at coffeepeers@gmail.com and we will delete your account for you.", "Deleting your account deletes your profile, your photo, your personal details, your meetups, your join requests, your chat messages and your notifications. Mentions of you in other members messages are changed to show a deleted user.", "Deleting your account does not cancel a paid subscription. Cancel it in Google Play or the Apple App Store so you are not charged again.", "We may keep a small record where the law or the safety of members requires it. For example, a report about abuse may be kept after an account is deleted."],
       },
       {
         heading: "15. Your choices",
@@ -434,7 +435,7 @@ export const legal = {
       },
       {
         heading: "8. Membership and payments",
-        body: ["Membership costs $3.99 or $7.99 per month, depending on the plan you choose. Payment is not live yet, so nothing is charged now.", "When payment goes live, RevenueCat will handle your subscription. The payment will be taken through Google Play or the Apple App Store. We do not take card payments ourselves.", "Your membership renews each month until you cancel it. You can cancel at any time. If you cancel, you keep your membership until the end of the month you paid for. Refunds follow the rules of the store you paid through."],
+        body: ["Membership costs $3.99 or $7.99 per month, depending on the plan you choose. A free plan is also available.", "RevenueCat handles your subscription. The payment is taken through Google Play or the Apple App Store. We do not take card payments ourselves.", "Your membership renews each month until you cancel it. You can cancel at any time. If you cancel, you keep your membership until the end of the month you paid for. Refunds follow the rules of the store you paid through."],
       },
       {
         heading: "9. What you must not do",
@@ -458,7 +459,7 @@ export const legal = {
       },
       {
         heading: "14. Ending your membership and deleting your account",
-        body: ["You can cancel your membership at any time.", "Account deletion in the app is not switched on yet. If you want your account deleted now, email us at coffeepeers@gmail.com and we will delete it.", "When you delete your account, your profile and your personal details are deleted. Your old chat messages stay in group chats but show as sent by a deleted user."],
+        body: ["You can cancel your membership at any time in Google Play or the Apple App Store. Cancelling stops the next payment. You keep your membership until the end of the month you paid for.", "You can delete your account at any time in the app. Open Settings and tap Delete account. You can also ask us by email at coffeepeers@gmail.com and we will delete your account for you.", "Deleting your account is permanent. Your profile, your photo, your personal details, your meetups, your join requests, your chat messages and your notifications are deleted.", "Deleting your account does not cancel a paid subscription. Cancel the subscription in the store first so you are not charged again."],
       },
       {
         heading: "15. Changes to these terms",
@@ -494,6 +495,37 @@ export const legal = {
       {
         heading: "5. Contact",
         body: ["Our designated child safety contact is coffeepeers@gmail.com. Use this address for questions about these standards or about our child safety practices."],
+      },
+    ],
+  },
+  deleteAccount: {
+    title: "Delete your account",
+    lead: "You can delete your CoffeePeers account and your information at any time. Deleting your account is permanent and cannot be undone.",
+    updated: "Last updated: 12 December 2026",
+    sections: [
+      {
+        heading: "Delete in the app",
+        body: ["Open the CoffeePeers app and sign in.", "Tap your profile, then open Settings.", "Tap Delete account, type DELETE to confirm, then tap Delete my account.", "You may be asked to sign in again first. This is a safety check so only you can delete your account."],
+      },
+      {
+        heading: "Ask us by email",
+        body: ["If you cannot open the app, email us at coffeepeers@gmail.com from the email address on your account and ask us to delete your account. We will confirm it is you and delete your account and your information."],
+      },
+      {
+        heading: "What is deleted",
+        body: ["Your profile and profile photo are deleted.", "Your personal details are deleted, including your email address, your date of birth, your preferences and your push notification tokens.", "Meetups you hosted are deleted, together with their group chats and join requests.", "Your join requests on other members meetups are deleted.", "Your chat messages are deleted. Mentions of you in other members messages are changed to show a deleted user.", "Your notifications and saved drafts are deleted."],
+      },
+      {
+        heading: "What may be kept",
+        body: ["We may keep a small record where the law or the safety of members requires it. For example, a report about abuse may be kept after an account is deleted so we can protect other members.", "Copies in backups are removed as backups are replaced."],
+      },
+      {
+        heading: "Subscriptions",
+        body: ["Deleting your account does not cancel a paid subscription. If you subscribe to CoffeePeers Plus or Pro, cancel it in Google Play or the Apple App Store first so you are not charged again. Cancelling stops the next payment and you keep your membership until the end of the month you paid for."],
+      },
+      {
+        heading: "Contact",
+        body: ["Questions about deleting your account can be sent to coffeepeers@gmail.com."],
       },
     ],
   },
